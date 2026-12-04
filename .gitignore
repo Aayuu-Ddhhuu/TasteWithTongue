@@ -55,3 +55,5 @@ app.*.map.json
 # VS Code local settings
 .vscode/flutter_01.png
 lib/assets/
+flutter_01.png
+lib/assets/
