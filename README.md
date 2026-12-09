@@ -13,6 +13,7 @@ TasteWithTongue is a Flutter-based recipe discovery application that helps users
 ## Optional Feature
 
 - **Random Meal:** Discover a random meal using the Surprise Me button.
+- **Pull-to-Refresh:** Refresh the meal list by pulling down.
 
 ## Technologies Used
 
@@ -24,7 +25,10 @@ TasteWithTongue is a Flutter-based recipe discovery application that helps users
 
 ## Flutter Version
 
-- Flutter: 3.50.1
+## Flutter Version
+
+Flutter 3.50.1 • channel stable • https://github.com/flutter/flutter.git
+
 - Dart: 3.14.0
 - DevTools: 2.61.0
 
