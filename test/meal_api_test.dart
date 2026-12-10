@@ -83,5 +83,33 @@ void main() {
 
       client.close();
     });
+
+    test('searches meals using the correct query', () async {
+      final client = MockClient((request) async {
+        expect(request.url.path, endsWith('/search.php'));
+        expect(request.url.queryParameters['s'], 'Chicken');
+
+        return http.Response(
+          jsonEncode({
+            'meals': [
+              {
+                'idMeal': '12345',
+                'strMeal': 'Chicken Curry',
+                'strMealThumb': 'https://example.com/chicken.jpg',
+              }
+            ]
+          }),
+          200,
+        );
+      });
+
+      final api = MealApi(client: client);
+      final meals = await api.searchMeals('Chicken');
+
+      expect(meals.length, 1);
+      expect(meals.first.name, 'Chicken Curry');
+
+      client.close();
+    });
   });
 }
