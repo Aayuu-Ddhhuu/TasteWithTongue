@@ -56,4 +56,19 @@ void main() {
 
     expect(favorites, isEmpty);
   });
+
+  test('preserves all meal details when saving and loading', () async {
+    await storage.addFavorite(meal);
+
+    final favorites = await storage.getFavorites();
+    final savedMeal = favorites.first;
+
+    expect(savedMeal.id, '52772');
+    expect(savedMeal.name, 'Teriyaki Chicken');
+    expect(savedMeal.imageUrl, 'https://example.com/meal.jpg');
+    expect(savedMeal.category, 'Chicken');
+    expect(savedMeal.area, 'Japanese');
+    expect(savedMeal.instructions, 'Cook the chicken.');
+    expect(savedMeal.ingredients, ['500g Chicken', '2 tbsp Soy sauce']);
+  });
 }
