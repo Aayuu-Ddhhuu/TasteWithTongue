@@ -22,6 +22,7 @@ void main() {
 
       expect(meal.id, '52772');
       expect(meal.name, 'Teriyaki Chicken');
+      expect(meal.imageUrl, 'https://example.com/meal.jpg');
       expect(meal.category, 'Chicken');
       expect(meal.area, 'Japanese');
       expect(meal.instructions, 'Cook the chicken.');
@@ -35,6 +36,22 @@ void main() {
       expect(meal.name, '');
       expect(meal.imageUrl, '');
       expect(meal.ingredients, isEmpty);
+    });
+
+    test('handles missing measurements and blank ingredients', () {
+      final json = {
+        'strIngredient1': 'Chicken',
+        'strIngredient2': '   ',
+        'strMeasure3': '2 tbsp',
+        'strIngredient3': 'Soy sauce',
+      };
+
+      final meal = Meal.fromJson(json);
+
+      expect(
+        meal.ingredients,
+        ['Chicken', '2 tbsp Soy sauce'],
+      );
     });
   });
 }
